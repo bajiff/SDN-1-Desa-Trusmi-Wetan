@@ -1,0 +1,56 @@
+@startuml
+!theme plain
+skinparam linetype ortho
+skinparam rectangle {
+    BackgroundColor<<frontend>> #E3F2FD
+    BorderColor<<frontend>> #1565C0
+    BackgroundColor<<backend>> #FFF3E0
+    BorderColor<<backend>> #E65100
+    BackgroundColor<<database>> #E8F5E9
+    BorderColor<<database>> #2E7D32
+}
+skinparam actor {
+    BackgroundColor #FCE4EC
+    BorderColor #C2185B
+}
+
+actor "Pengunjung Publik\n(Calon Wali Murid,\nOrang Tua, Masyarakat)" as Public
+actor "Super Admin\n(Pak Niko Rindi Mulyana)" as Admin
+
+package "Website SDN 1 Trusmi Wetan" {
+    package "Frontend (Next.js App Router)" <<frontend>> {
+        [Halaman Publik\n(Beranda, Profil, Prestasi,\nKegiatan, SPMB, Galeri, dst.)] as PublicPages
+        [Dashboard Admin\n(Login, Kelola Konten,\nPengaturan, Audit Log)] as AdminPages
+    }
+
+    package "Backend (Next.js Server Components\n+ API Routes + Server Actions)" <<backend>> {
+        [Autentikasi\n(JWT + HttpOnly Cookie)] as Auth
+        [Content API\n(CRUD: Berita, Prestasi,\nKegiatan, Galeri, dll.)] as ContentAPI
+        [Settings API\n(Identitas, Jam Operasional,\nSPMB, Kontak, Misi, dll.)] as SettingsAPI
+        [Media API\n(Upload, Kompresi,\nPlaceholder)] as MediaAPI
+        [Audit Log API] as AuditAPI
+    }
+
+    database "Database (SQLite / LibSQL)\nschool.db — 22 Tabel Relasional" <<database>> as DB
+}
+
+' Relationships
+Public --> PublicPages : HTTPS GET (Tanpa Login)
+Admin --> AdminPages : HTTPS GET/POST (Login Required)
+
+PublicPages --> ContentAPI : Server Components + query()
+PublicPages --> SettingsAPI : Server Components + query()
+
+AdminPages --> Auth : Server Actions + API Routes
+AdminPages --> ContentAPI : Server Actions + API Routes
+AdminPages --> SettingsAPI : Server Actions + API Routes
+AdminPages --> MediaAPI : Server Actions + API Routes
+AdminPages --> AuditAPI : Server Actions + API Routes
+
+Auth --> DB : Query users
+ContentAPI --> DB : CRUD Tables
+SettingsAPI --> DB : CRUD Tables
+MediaAPI --> DB : CRUD media
+AuditAPI --> DB : INSERT audit_logs
+
+@enduml
