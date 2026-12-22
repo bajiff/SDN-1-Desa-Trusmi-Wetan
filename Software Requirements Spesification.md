@@ -1,7 +1,7 @@
 # Software Requirements Specification (SRS)
 ## Website Informasi dan Profil SDN 1 Trusmi Wetan
 
-Riwayat Dokumen
+Riwayat Dokumen terbaru
 | Atribut | Keterangan |
 |---|---|
 | Nama produk | Sistem Informasi Profil Sekolah Berbasis Web, SDN 1 Trusmi Wetan |
